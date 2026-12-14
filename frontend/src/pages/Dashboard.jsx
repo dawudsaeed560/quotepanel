@@ -231,52 +231,61 @@ export default function Dashboard() {
               ))}
             </div>
 
-            <div className="flex items-center gap-4 pt-2">
+                       <div className="flex items-center gap-4 pt-2">
               <button
                 type="submit"
-disabled={saving}
-className="inline-flex items-center gap-2 rounded-full bg-yellow-400 text-black font-black uppercase text-xs tracking-wider px-6 py-3.5 hover:bg-yellow-300 disabled:opacity-50"
->
- {saving ? "Saving…" : "Save Changes"}
-
-{savedMsg && {savedMsg}}
-
-
-) : (
-
-{leads.length === 0 ? (
-
-No quotes yet. Share or embed your widget link to start capturing leads!
-
-) : (
-leads.map((l) => (
-
-
-
-{l.customer_name}
-{l.postcode}
-<a href={tel:${l.phone}} className="font-mono text-xs text-yellow-400 underline">{l.phone}
-{l.selected_items.map((i) => ${i.label} (${gbp(i.price)})).join(" · ")}
-{l.notes && “{l.notes}”}
-
-
-{gbp(l.total_price)}
-<select
-value={l.status}
-onChange={(e) => changeLeadStatus(l.lead_id, e.target.value)}
-className="rounded-full border border-white/20 bg-zinc-950 px-3 py-1.5 font-mono text-xs uppercase"
->
-New
-Contacted
-Won
-
-
-
-))
-)}
-
-)}
-
-
-);
+                disabled={saving}
+                className="inline-flex items-center gap-2 rounded-full bg-yellow-400 text-black font-black uppercase text-xs tracking-wider px-6 py-3.5 hover:bg-yellow-300 disabled:opacity-50"
+              >
+                <Save className="w-4 h-4" /> {saving ? "Saving…" : "Save Changes"}
+              </button>
+              {savedMsg && <span className="font-mono text-xs text-emerald-400">{savedMsg}</span>}
+            </div>
+          </form>
+        ) : (
+          <div className="space-y-4">
+            {leads.length === 0 ? (
+              <div className="rounded-3xl border border-white/10 bg-zinc-900/50 p-10 text-center text-zinc-400 text-sm">
+                No quotes yet. Share or embed your widget link to start capturing leads!
+              </div>
+            ) : (
+              leads.map((l) => (
+                <div
+                  key={l.lead_id}
+                  className="rounded-3xl border border-white/10 bg-zinc-900/60 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <span className="font-black text-lg">{l.customer_name}</span>
+                      <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-xs">{l.postcode}</span>
+                      <a href={`tel:${l.phone}`} className="font-mono text-xs text-yellow-400 underline">
+                        {l.phone}
+                      </a>
+                    </div>
+                    <p className="text-xs font-mono text-zinc-400">
+                      {l.selected_items.map((i) => `${i.label} (${gbp(i.price)})`).join(" · ")}
+                    </p>
+                    {l.notes && <p className="text-xs text-zinc-300 italic">“{l.notes}”</p>}
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="font-mono font-black text-xl text-yellow-400">{gbp(l.total_price)}</span>
+                    <select
+                      value={l.status}
+                      onChange={(e) => changeLeadStatus(l.lead_id, e.target.value)}
+                      className="rounded-full border border-white/20 bg-zinc-950 px-3 py-1.5 font-mono text-xs uppercase"
+                    >
+                      <option value="new">New</option>
+                      <option value="contacted">Contacted</option>
+                      <option value="won">Won</option>
+                    </select>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }
+
